@@ -197,7 +197,7 @@ DOCKER_ARGS+=(
 info "启动容器 ${CONTAINER_NAME} ..."
 
 # 容器启动后自动执行：editable install 使宿主机源码修改立即生效
-INIT_CMD='echo "[INIT] 安装本地源码 (editable mode)..." && pip install -e . --no-deps -q 2>/dev/null; exec /bin/bash'
+INIT_CMD='echo "[INIT] 安装本地源码 (editable mode)..." && /isaac-sim/python.sh -m pip install -e . --no-deps -q; exec /bin/bash'
 
 echo -e "${CYAN}docker run -it ${DOCKER_ARGS[*]} ${EXTRA_DOCKER_ARGS[*]:-} ${IMAGE_NAME} -c \"${INIT_CMD}\"${NC}"
 echo ""
